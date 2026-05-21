@@ -1,6 +1,39 @@
 {
   "custom": {},
-  "params": {},
+  "params": {
+    "UDT": {
+      "DEV_01": {
+        "LastUpdate": 1779373060019,
+        "Name": "DEV_01",
+        "PowerOutput": 19.2,
+        "Status": 1
+      },
+      "DEV_02": {
+        "LastUpdate": 1779373060019,
+        "Name": "DEV_02",
+        "PowerOutput": 293.8,
+        "Status": 2
+      },
+      "DEV_03": {
+        "LastUpdate": 1779373060019,
+        "Name": "DEV_03",
+        "PowerOutput": 139.8,
+        "Status": 1
+      }
+    }
+  },
+  "propConfig": {
+    "params.UDT": {
+      "binding": {
+        "config": {
+          "expression": "{[default]Training/Device_Status_UDT}"
+        },
+        "type": "expr"
+      },
+      "paramDirection": "inout",
+      "persistent": true
+    }
+  },
   "props": {},
   "root": {
     "children": [
@@ -38,17 +71,52 @@
                       "name": "DateTimeInput"
                     },
                     "position": {
-                      "basis": "200px"
+                      "basis": "170px"
                     },
                     "props": {
+                      "enabled": false,
+                      "formattedValue": "21 mag 2026 15:16",
+                      "locale": "it",
                       "style": {
                         "height": "50px",
                         "margin-right": "20px"
+                      },
+                      "value": {
+                        "$": [
+                          "ts",
+                          192,
+                          1779369367014
+                        ],
+                        "$ts": 1779369367012
                       }
+                    },
+                    "scripts": {
+                      "customMethods": [],
+                      "extensionFunctions": null,
+                      "messageHandlers": [
+                        {
+                          "messageType": "timestamp",
+                          "pageScope": true,
+                          "script": "\t# implement your handler here\n\tself.props.value\u003dsystem.date.now()\n\tsystem.tag.writeBlocking([\"[default]Training/System/LastRefresh\"], [system.date.now()])",
+                          "sessionScope": false,
+                          "viewScope": false
+                        }
+                      ]
                     },
                     "type": "ia.input.date-time-input"
                   },
                   {
+                    "events": {
+                      "dom": {
+                        "onClick": {
+                          "config": {
+                            "script": "\tmessageType\u003d\"timestamp\"\n\tsystem.perspective.sendMessage(messageType, payload\u003d{}, scope\u003d\"page\")"
+                          },
+                          "scope": "G",
+                          "type": "script"
+                        }
+                      }
+                    },
                     "meta": {
                       "name": "Button"
                     },
@@ -60,6 +128,7 @@
                         "position": "center"
                       },
                       "style": {
+                        "background-color": "black",
                         "height": "50px"
                       },
                       "text": "Refresh"
@@ -67,6 +136,17 @@
                     "type": "ia.input.button"
                   }
                 ],
+                "events": {
+                  "dom": {
+                    "onClick": {
+                      "config": {
+                        "script": "\tmessaType\u003d\"timestamp\"\n\tsystem.perspective.sendMessage(messageType)"
+                      },
+                      "scope": "G",
+                      "type": "script"
+                    }
+                  }
+                },
                 "meta": {
                   "name": "FlexContainer"
                 },
@@ -88,7 +168,7 @@
               "name": "FlexContainer"
             },
             "position": {
-              "basis": "150px",
+              "basis": "50px",
               "grow": 1
             },
             "props": {
@@ -103,30 +183,27 @@
             "position": {
               "basis": "320px"
             },
+            "propConfig": {
+              "props.instances": {
+                "binding": {
+                  "config": {
+                    "expression": "{view.params.UDT}"
+                  },
+                  "transforms": [
+                    {
+                      "code": "\tdef create_instance(udt):\n\t\treturn {\n\t\t\t\"instanceStyle\": {\n\t\t\t\t\"classes\": \"\"\n\t\t\t},\n\t\t\t\"instancePosition\": {},\n\t\t\t\"UDT\": udt\n\t\t}\n\t\t\n\treturnValue \u003d []\n\t\n\tdevices \u003d system.util.jsonDecode(system.util.jsonEncode(value))\n\t\n\tfor device in devices:\n\t\treturnValue.append(create_instance(\n\t\t\t{\n\t\t\t\t\"Name\": devices[device][\"Name\"],\n\t\t\t\t\"LastUpdate\": devices[device][\"LastUpdate\"],\n\t\t\t\t\"PowerOutput\": devices[device][\"PowerOutput\"],\n\t\t\t\t\"Status\": devices[device][\"Status\"]\n\t\t\t}\n\t\t))\n\t\t\t\n\treturnValue.sort()\n\treturn returnValue",
+                      "type": "script"
+                    }
+                  ],
+                  "type": "expr"
+                }
+              }
+            },
             "props": {
               "direction": "column",
-              "instances": [
-                {
-                  "instancePosition": {},
-                  "instanceStyle": {
-                    "classes": ""
-                  }
-                },
-                {
-                  "instancePosition": {},
-                  "instanceStyle": {
-                    "classes": ""
-                  }
-                },
-                {
-                  "instancePosition": {},
-                  "instanceStyle": {
-                    "classes": ""
-                  }
-                }
-              ],
               "path": "Card device",
               "style": {
+                "align": "value",
                 "background-color": "lightgreen"
               }
             },
@@ -411,7 +488,7 @@
               "name": "FlexContainer_0"
             },
             "position": {
-              "basis": "200px",
+              "basis": "150px",
               "grow": 1
             },
             "props": {
@@ -431,6 +508,41 @@
           "direction": "column"
         },
         "type": "ia.container.flex"
+      },
+      {
+        "meta": {
+          "name": "FlexRepeater"
+        },
+        "position": {
+          "basis": "320px"
+        },
+        "propConfig": {
+          "props.instances": {
+            "binding": {
+              "config": {
+                "expression": "{view.params.UDT}"
+              },
+              "transforms": [
+                {
+                  "code": "\tdef create_instance(text):\n\t\treturn {\n\t\t\t\"instanceStyle\": {\n\t\t\t\t\"classes\": \"\"\n\t\t\t},\n\t\t\t\"instancePosition\": {},\n\t\t\t\"text\": text\n\t\t}\n\t\t\n\treturnValue \u003d []\n\t\n\tdevices \u003d system.util.jsonDecode(system.util.jsonEncode(value))\n\t\n\tfor device in devices:\n\t\tif devices[device][\"Status\"] \u003d\u003d 2:\n\t\t\treturnValue.append(create_instance(\"Allarme {0}\".format(devices[device][\"Name\"])))\n\t\t\t\n\treturnValue.sort()\n\t\t\t\n\treturn returnValue",
+                  "type": "script"
+                }
+              ],
+              "type": "expr"
+            }
+          }
+        },
+        "props": {
+          "path": "ToastIstance",
+          "style": {
+            "bottom": "50px",
+            "position": "fixed",
+            "right": "25px",
+            "width": "630px"
+          },
+          "wrap": "wrap"
+        },
+        "type": "ia.display.flex-repeater"
       }
     ],
     "meta": {

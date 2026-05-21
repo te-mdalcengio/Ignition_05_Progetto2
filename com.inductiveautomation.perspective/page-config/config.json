@@ -2,6 +2,10 @@
   "pages": {
     "/": {
       "viewPath": "Progetto2"
+    },
+    "/devices": {
+      "title": "",
+      "viewPath": "Progetto2"
     }
   },
   "sharedDocks": {
