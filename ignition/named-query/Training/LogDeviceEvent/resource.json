@@ -1,0 +1,50 @@
+{
+  "scope": "DG",
+  "version": 2,
+  "restricted": false,
+  "overridable": true,
+  "files": [
+    "query.sql"
+  ],
+  "attributes": {
+    "useMaxReturnSize": false,
+    "autoBatchEnabled": false,
+    "fallbackValue": "",
+    "maxReturnSize": 100,
+    "cacheUnit": "SEC",
+    "type": "UpdateQuery",
+    "enabled": true,
+    "cacheAmount": 1,
+    "cacheEnabled": false,
+    "database": "Training",
+    "fallbackEnabled": false,
+    "lastModificationSignature": "f38732b3b6a226614ff8e4c272f60f19abd94abc87ce5dfff953f837b32bd8c5",
+    "permissions": [
+      {
+        "zone": "",
+        "role": ""
+      }
+    ],
+    "lastModification": {
+      "actor": "admin",
+      "timestamp": "2026-05-22T09:43:06Z"
+    },
+    "parameters": [
+      {
+        "type": "Parameter",
+        "identifier": "device_name",
+        "sqlType": 7
+      },
+      {
+        "type": "Parameter",
+        "identifier": "power_output",
+        "sqlType": 5
+      },
+      {
+        "type": "Parameter",
+        "identifier": "status",
+        "sqlType": 5
+      }
+    ]
+  }
+}

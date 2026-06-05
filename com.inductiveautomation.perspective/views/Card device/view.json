@@ -109,15 +109,15 @@
                   "props.text": {
                     "binding": {
                       "config": {
-                        "path": "view.params.UDT.PowerOutput"
+                        "expression": "{view.params.UDT.PowerOutput}"
                       },
                       "transforms": [
                         {
-                          "code": "\treturn round(value, 1)",
+                          "code": "\tround(value,1)\t\n\treturn value",
                           "type": "script"
                         }
                       ],
-                      "type": "property"
+                      "type": "expr"
                     }
                   }
                 },
